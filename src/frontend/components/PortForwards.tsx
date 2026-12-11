@@ -18,6 +18,7 @@ import {
   useAdaptivePolling,
   useConfirm,
   type DataColumn,
+  copyToClipboard,
 } from "@termix-ssh/plugin-sdk/ui";
 import { useCluster } from "../cluster-context";
 import { getErrorMessage } from "../error-message";
@@ -295,8 +296,9 @@ export function PortForwards({ search }: { search: string }) {
             title={t("forwards.copy")}
             aria-label={t("forwards.copy")}
             onClick={() => {
-              void navigator.clipboard?.writeText(where(row));
-              toast.success(t("forwards.copied"));
+              void copyToClipboard(where(row)).then((ok) => {
+                if (ok) toast.success(t("forwards.copied"));
+              });
             }}
           >
             <Copy />
